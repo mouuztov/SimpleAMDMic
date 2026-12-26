@@ -7,6 +7,8 @@ EFI-injectable macOS kernel extension (`com.kangmus.SimpleAMDMic`) that dynamica
 - **Zero Lilu multiroute hooks:** Uses a background kernel thread waiting for SystemKC (`IOAudioFamily` + `IOPCIFamily`), preventing Lilu short-jump conflicts with `SimpleHDA.kext`.
 - **Native Mic Mute (F4 / CoreAudio `'mute'`):** Embeds patched `AMDMicrophone.kext` with `IOAudioToggleControl::createMuteControl` support (fixes `ReYogaSMC` *"Microphone toggle failed"*).
 
+- **Clean Audio DSP (v1.0.2):** Embedded `AMDMicrophone` includes DMA wrap timestamp fix, true dual-DMIC stereo (no comb-filtering/chopping expander), and per-channel 80 Hz DC/rumble high-pass filter.
+
 ## Usage
 1. Copy `Prebuilt/SimpleAMDMic.kext` to `EFI/OC/Kexts/`.
 2. Enable it in `config.plist` after `Lilu.kext` (and `SimpleHDA.kext`).
